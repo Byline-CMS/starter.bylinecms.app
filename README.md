@@ -4,7 +4,7 @@ A starter site for [Byline CMS](https://bylinecms.app) on
 [TanStack Start](https://tanstack.com/start), with a fully server-rendered
 public front end and the Byline admin at `/admin`.
 
-<img width="2224" height="1244" alt="byline-starter-screenshot" src="https://github.com/user-attachments/assets/2cdef14c-0c93-4980-a845-b2dcd7c2a785" />
+<img width="2224" height="1244" alt="byline-starter-screenshot" src="https://github.com/user-attachments/assets/be5c1ec5-ff0d-4bb9-9233-682098fb6f34" />
 
 It includes:
 
