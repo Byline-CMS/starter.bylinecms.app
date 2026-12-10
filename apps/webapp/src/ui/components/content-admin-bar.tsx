@@ -37,6 +37,12 @@ export type ContentAdminBarProps = {
   lng?: string
 }
 
+/**
+ * The kit's `.not-dark` resets the outlined button's hover fill to a mid grey, which turns
+ * muddy over the yellow bar. A wash of white lightens the yellow instead.
+ */
+const HOVER_FILL = '[--fill-primary-outlined-hover:rgb(255_255_255/0.45)]'
+
 export function ContentAdminBar({ user, admin, preview = false }: ContentAdminBarProps) {
   const router = useRouter()
   const [collection, setCollection] = useState<string>()
@@ -133,7 +139,7 @@ export function ContentAdminBar({ user, admin, preview = false }: ContentAdminBa
         </span>
       </a>
       <div
-        className="not-dark"
+        className={`not-dark ${HOVER_FILL}`}
         style={{
           display: 'flex',
           gap: '12px',
@@ -214,7 +220,7 @@ export function ContentAdminBar({ user, admin, preview = false }: ContentAdminBa
         disabled={signingOut}
         variant="outlined"
         size="xs"
-        className="not-dark min-w-[36px] text-black dark:text-black border-primary-600 dark:border-primary-600 focus:ring-0 focus:ring-offset-0"
+        className={`not-dark ${HOVER_FILL} min-w-[36px] text-black dark:text-black border-primary-600 dark:border-primary-600 focus:ring-0 focus:ring-offset-0`}
       >
         <span>
           <SignOutIcon
