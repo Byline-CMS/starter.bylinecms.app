@@ -1,0 +1,25 @@
+{
+  "name": "@starter/root",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "clean": "turbo run clean && node scripts/clean.js node_modules",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint --continue",
+    "typecheck": "turbo run typecheck --continue",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "turbo": "^2.11.14",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  }
+}

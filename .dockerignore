@@ -1,0 +1,34 @@
+# Only the workspace manifests and apps/webapp are copied into the image.
+
+# Dependencies and build output: host-native binaries must never reach the
+# image, and the build runs inside it.
+**/node_modules
+**/.turbo
+apps/webapp/.output
+apps/webapp/.nitro
+apps/webapp/.tanstack
+apps/*/dist
+
+# Local data: uploads belong on a volume or in S3.
+apps/webapp/uploads
+postgres/
+
+# Settings and secrets come from the runtime environment, never the image;
+# public values reach the browser through the root loader at runtime.
+**/.env
+**/.env.*
+**/*.pem
+**/*-key.json
+
+# Tooling and docs
+.git
+.github
+.claude
+.agents
+.vscode
+.idea
+specs/
+**/*.log
+**/.DS_Store
+Dockerfile
+.dockerignore

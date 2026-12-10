@@ -1,0 +1,36 @@
+.component--search-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  background-color: transparent;
+  outline: 0;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  color: var(--gray-900);
+  min-width: 32px;
+  padding: 5px 7px;
+  border-radius: 0;
+  border: dashed 0.5px transparent;
+  transition: all 250ms ease;
+}
+
+/* .component--search-menu:hover {
+  @apply bg-primary-300 dark:bg-secondary-800;
+} */
+
+.component--search-menu:active,
+.component--search-menu:focus {
+  outline: none;
+  border-style: solid;
+  border-width: 0.5px;
+  border-radius: 0;
+  border-color: var(--canvas-200);
+}
+
+.dark .component--search-menu:active,
+.dark .component--search-menu:focus {
+  border-color: var(--canvas-200);
+}

@@ -1,0 +1,1 @@
+export { BioCategories } from './schema'

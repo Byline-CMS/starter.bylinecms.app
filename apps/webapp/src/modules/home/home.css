@@ -1,0 +1,444 @@
+/* The home page: its slots, hero, stories and news. Shared by the components in ./components. */
+@layer components {
+  .home-slot {
+    /* Blocks paint var(--block-ground); inside a slot the band shows through. */
+    --block-ground: transparent;
+    padding-block: 4rem;
+    background-color: white;
+  }
+
+  .home-slot:is(.dark *) {
+    background-color: var(--canvas-900);
+  }
+
+  .home-slot--ink,
+  .home-slot--ink:is(.dark *) {
+    background-color: var(--primary-700);
+    color: var(--gray-50);
+    /* Light text for whatever blocks an editor puts here, as the dark theme does. */
+    --prose-body: var(--prose-invert-body);
+    --prose-headings: var(--prose-invert-headings);
+    --prose-lead: var(--prose-invert-lead);
+    --prose-links: var(--prose-invert-links);
+    --prose-counters: var(--prose-invert-counters);
+    --prose-bullets: var(--prose-invert-bullets);
+    --prose-hr: var(--prose-invert-hr);
+    --prose-quotes: var(--prose-invert-quotes);
+    --prose-quote-borders: var(--prose-invert-quote-borders);
+    --prose-captions: var(--prose-invert-captions);
+  }
+
+  /* A section heading with the blaze bar to its left. */
+  .home-heading {
+    margin: 0 0 2rem;
+    padding-left: 1rem;
+    border-left: 6px solid var(--accent-400);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  /*
+   * The hero. It starts under the header (which has a negative margin on the home page), so
+   * its padding keeps the text clear of the bar.
+   */
+  .home-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(520px, 85vh, 860px);
+    padding-top: calc(var(--site-header-height) + 2rem);
+    padding-bottom: clamp(2.5rem, 6vw, 5rem);
+    overflow: hidden;
+    background-color: var(--primary-700);
+    color: white;
+  }
+
+  .home-hero-media,
+  .home-hero-media img,
+  .home-hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-hero-media img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Dark at the top for the menu and at the foot for the text; the photograph shows between. */
+  .home-hero-shade {
+    background-image:
+      linear-gradient(to right, rgb(29 35 43 / 0.5) 0%, rgb(29 35 43 / 0) 65%),
+      linear-gradient(
+        to bottom,
+        rgb(29 35 43 / 0.6) 0%,
+        rgb(29 35 43 / 0) 22%,
+        rgb(29 35 43 / 0) 35%,
+        rgb(29 35 43 / 0.9) 100%
+      );
+  }
+
+  .home-hero-inner {
+    position: relative;
+    width: 100%;
+  }
+
+  .home-hero-bar {
+    display: block;
+    width: 64px;
+    height: 6px;
+    margin-bottom: 1.5rem;
+    background-color: var(--accent-400);
+  }
+
+  .home-hero-headline {
+    max-width: 14ch;
+    margin: 0;
+    color: white;
+    font-size: clamp(2.75rem, 7vw, 6rem);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .home-hero-headline:is([lang="th"] *) {
+    max-width: 18ch;
+  }
+
+  .home-hero-summary {
+    max-width: 46ch;
+    margin: 1.25rem 0 0;
+    color: rgb(255 255 255 / 0.92);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.5;
+  }
+
+  .home-hero .site-button-blaze {
+    margin-top: 2rem;
+  }
+
+  /* The page's one motion moment: the photograph settles and the text rises, once, on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .home-hero-media img {
+      animation: home-hero-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .home-hero-text {
+      animation: home-hero-rise 0.7s 0.15s ease-out both;
+    }
+  }
+
+  @keyframes home-hero-settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes home-hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  /* A bleed slot that holds a band of its own colour (the promotion banner) adds no padding. */
+  .home-slot--bleed:not(.home-slot--ink) {
+    padding-block: 0;
+  }
+
+  /* The About slot: a short statement under its heading, larger than body text. */
+  #home-about .editor-text p {
+    max-width: 60ch;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    line-height: 1.55;
+  }
+
+  #home-about .editor-text p:first-child {
+    margin-top: 0;
+  }
+
+  #home-about .editor-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Stories and news. */
+  .home-section {
+    padding-block: 4rem;
+    background-color: white;
+  }
+
+  .home-section:is(.dark *) {
+    background-color: var(--canvas-900);
+  }
+
+  .home-section--stone {
+    background-color: var(--theme-50);
+  }
+
+  .home-section--stone:is(.dark *) {
+    background-color: var(--canvas-800);
+  }
+
+  .home-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .home-section-head .home-heading {
+    margin-bottom: 0;
+  }
+
+  .home-more {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-400);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+    white-space: nowrap;
+  }
+
+  .home-more:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .home-stories-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .home-story {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .home-story-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--primary-700);
+  }
+
+  .home-story-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-story-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-story-title {
+    margin: 0;
+  }
+
+  .home-story:hover .home-story-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .home-story-date {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  .home-story--small .home-story-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .home-story--small .home-story-text {
+    padding-top: 1rem;
+  }
+
+  .home-story--small .home-story-title {
+    font-size: 1.375rem;
+  }
+
+  /* The lead: the photograph fills the tile and the text sits on it. */
+  .home-story--lead {
+    position: relative;
+    justify-content: flex-end;
+    min-height: clamp(380px, 60vw, 520px);
+    background-color: var(--primary-700);
+    color: white;
+  }
+
+  .home-story--lead .home-story-photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-story--lead .home-story-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to bottom, rgb(29 35 43 / 0) 30%, rgb(29 35 43 / 0.9) 100%);
+  }
+
+  .home-story--lead .home-story-text {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .home-story-bar {
+    display: block;
+    width: 48px;
+    height: 6px;
+    margin-bottom: 1rem;
+    background-color: var(--accent-400);
+  }
+
+  .home-story--lead .home-story-title {
+    max-width: 18ch;
+    color: white;
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    text-wrap: balance;
+  }
+
+  .home-story-summary {
+    max-width: 52ch;
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  /* Tablet: the lead across the top, the two others side by side under it. */
+  @media (min-width: 40rem) {
+    .home-stories-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .home-story--lead {
+      grid-column: span 2;
+    }
+  }
+
+  /* Desktop: the lead takes two thirds, the two others stack beside it. */
+  @media (min-width: 66rem) {
+    .home-stories-grid {
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+    }
+
+    .home-story--lead {
+      grid-column: auto;
+      grid-row: span 2;
+      min-height: 520px;
+    }
+  }
+
+  /* News: one link per row, a hairline above each. */
+  .home-news-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "date thumb"
+      "text thumb";
+    column-gap: 1.25rem;
+    row-gap: 0.25rem;
+    align-items: start;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgb(29 35 43 / 0.18);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .home-news-row:is(.dark *) {
+    border-top-color: rgb(255 255 255 / 0.2);
+  }
+
+  .home-news-row:last-child {
+    border-bottom: 1px solid rgb(29 35 43 / 0.18);
+  }
+
+  .home-news-row:last-child:is(.dark *) {
+    border-bottom-color: rgb(255 255 255 / 0.2);
+  }
+
+  .home-news-date {
+    grid-area: date;
+    color: var(--primary-400);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-news-date:is(.dark *) {
+    color: var(--gray-300);
+  }
+
+  .home-news-text {
+    grid-area: text;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .home-news-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .home-news-row:hover .home-news-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .home-news-summary {
+    overflow: hidden;
+    opacity: 0.8;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .home-news-thumb {
+    grid-area: thumb;
+    width: 64px;
+    height: 64px;
+  }
+
+  .home-news-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 40rem) {
+    .home-news-row {
+      grid-template-columns: 8.5rem 1fr auto;
+      grid-template-areas: "date text thumb";
+      align-items: center;
+    }
+
+    .home-news-thumb {
+      width: 88px;
+      height: 88px;
+    }
+  }
+
+  @media (min-width: 66rem) {
+    .home-news-grid {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 3rem;
+    }
+
+    .home-section-head--stacked {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 1.5rem;
+    }
+  }
+}

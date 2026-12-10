@@ -1,0 +1,34 @@
+packages:
+  - "packages/**"
+  - "apps/**"
+  - "!apps/webapp/.output/**"
+minimumReleaseAge: 0
+minimumReleaseAgeExclude:
+  - "@infonomic/*"
+  - "@byline/*"
+allowedDeprecatedVersions:
+  abab: "2"
+  domexception: "4"
+sharedWorkspaceLockfile: true
+allowBuilds:
+  "@biomejs/biome": true
+  "@contrast/fn-inspect": true
+  "@datadog/pprof": false
+  "@google/genai": true
+  "@newrelic/fn-inspect": true
+  "@newrelic/native-metrics": true
+  "@parcel/watcher": true
+  "@tailwindcss/oxide": true
+  argon2: true
+  core-js: true
+  esbuild: true
+  lightningcss-cli: true
+  protobufjs: true
+  sharp: true
+  unrs-resolver: true
+# keyv 6 removed get(key, { raw: true }), which cache-manager@7 and cacheable@2
+# still call. Remove this hold once both declare keyv ^6 — the tripwire is
+# apps/webapp/src/lib/cache/keyv-compat.test.node.ts.
+updateConfig:
+  ignoreDependencies:
+    - keyv

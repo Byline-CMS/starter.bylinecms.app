@@ -1,0 +1,77 @@
+@layer components {
+  /* Main menu: a flat Base UI NavigationMenu. Links take the header's colour (site-header.css). */
+
+  .main-menu-wrapper {
+    display: none;
+    flex: 1;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+  }
+
+  @media (min-width: 64rem) {
+    .main-menu-wrapper {
+      display: flex;
+    }
+  }
+
+  .main-menu-root {
+    position: relative;
+    z-index: 1;
+    display: flex;
+  }
+
+  .main-menu-list {
+    display: flex;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    text-align: center;
+  }
+
+  .main-menu-item {
+    padding-left: 1px;
+    padding-right: 1px;
+  }
+
+  .main-menu-link-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 0;
+    padding: 8px 12px;
+    font-size: 0.975rem;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    outline: none;
+    color: inherit;
+    opacity: 0.86;
+    transition: opacity 100ms ease-in-out;
+  }
+
+  /*
+   * Reserve the bold width up front: an invisible, zero-height bold copy of the
+   * label (from data-text) sets the link's width, so the hover and active bold
+   * never shift the menu.
+   */
+  .main-menu-link-item::after {
+    content: attr(data-text);
+    font-weight: 500;
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .main-menu-link-item:hover,
+  .main-menu-link-item[data-active] {
+    opacity: 1;
+    font-weight: 500;
+  }
+
+  .main-menu-link-item:focus-visible {
+    box-shadow: 0 0 0 1px currentColor;
+  }
+}

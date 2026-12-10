@@ -1,0 +1,12 @@
+/**
+ * App globals
+ */
+@import "./base/base.css";
+@import "./utils/utils.css";
+@import "./components/components.css";
+@import "./blocks/blocks.css";
+@import "./layouts/layouts.css";
+
+.root {
+  isolation: isolate;
+}

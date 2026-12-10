@@ -1,0 +1,388 @@
+/**
+ * Brand tokens for the public site (CSS layer contract section 3), in the host `overrides` layer
+ * and scoped away from the Byline admin so the site palette never recolours the CMS. Inside
+ * `@scope` the root itself is `:scope`.
+ */
+@layer overrides {
+  @scope (:root:not([data-theme-context="backend"])) {
+    :scope {
+      /* Theme: stone, a cool near-white for tinted bands. 50 is #EEF0F2. */
+      --theme-base: oklch(0.82 0.004 250);
+
+      --theme-25: oklch(from var(--theme-base) 0.985 c h);
+      --theme-50: oklch(from var(--theme-base) 0.954 c h);
+      --theme-100: oklch(from var(--theme-base) 0.93 c h);
+      --theme-200: oklch(from var(--theme-base) 0.9 c h);
+      --theme-300: oklch(from var(--theme-base) 0.86 c h);
+      --theme-400: var(--theme-base);
+      --theme-500: oklch(from var(--theme-base) 0.7 c h);
+      --theme-600: oklch(from var(--theme-base) 0.6 c h);
+      --theme-700: oklch(from var(--theme-base) 0.5 c h);
+      --theme-800: oklch(from var(--theme-base) 0.42 c h);
+      --theme-900: oklch(from var(--theme-base) 0.35 c h);
+      --theme-950: oklch(from var(--theme-base) 0.28 c h);
+
+      /*
+       * Primary: slate. 400 is slate (#4A5361), for secondary text and dates. 500 carries white
+       * text (buttons). 700 is slate ink (#1D232B), for titles, links and dark bands.
+       */
+      --primary-base: oklch(0.44 0.026 259);
+
+      --primary-25: oklch(from var(--primary-base) 0.985 0.004 h);
+      --primary-50: oklch(from var(--primary-base) 0.97 0.006 h);
+      --primary-100: oklch(from var(--primary-base) 0.93 0.01 h);
+      --primary-200: oklch(from var(--primary-base) 0.86 0.014 h);
+      --primary-300: oklch(from var(--primary-base) 0.7 0.02 h);
+      --primary-400: var(--primary-base);
+      --primary-500: oklch(from var(--primary-base) 0.3 0.02 h);
+      --primary-600: oklch(from var(--primary-base) 0.275 0.019 h);
+      --primary-700: oklch(from var(--primary-base) 0.254 0.018 h);
+      --primary-800: oklch(from var(--primary-base) 0.22 0.016 h);
+      --primary-900: oklch(from var(--primary-base) 0.19 0.014 h);
+      --primary-950: oklch(from var(--primary-base) 0.16 0.012 h);
+
+      /* Secondary: neutral grey, for quiet surfaces and outlines. */
+      --secondary-base: oklch(0.82 0.004 260);
+
+      --secondary-25: oklch(from var(--secondary-base) 0.99 c h);
+      --secondary-50: oklch(from var(--secondary-base) 0.975 c h);
+      --secondary-100: oklch(from var(--secondary-base) 0.95 c h);
+      --secondary-200: oklch(from var(--secondary-base) 0.91 c h);
+      --secondary-300: oklch(from var(--secondary-base) 0.86 c h);
+      --secondary-400: var(--secondary-base);
+      --secondary-500: oklch(from var(--secondary-base) 0.7 c h);
+      --secondary-600: oklch(from var(--secondary-base) 0.6 c h);
+      --secondary-700: oklch(from var(--secondary-base) 0.5 c h);
+      --secondary-800: oklch(from var(--secondary-base) 0.42 c h);
+      --secondary-900: oklch(from var(--secondary-base) 0.35 c h);
+      --secondary-950: oklch(from var(--secondary-base) 0.28 c h);
+
+      /*
+       * Accent: blaze, trail-marker yellow (#E6D51F at 400). A fill colour: straps, heading and
+       * quote bars, the hero button and the loading bar, with slate ink text on top. It is too
+       * light to read as text on white; in the dark theme it may be used as text.
+       */
+      --accent-base: oklch(0.86 0.176 103.4);
+
+      --accent-25: oklch(from var(--accent-base) 0.985 0.03 h);
+      --accent-50: oklch(from var(--accent-base) 0.97 0.06 h);
+      --accent-100: oklch(from var(--accent-base) 0.95 0.1 h);
+      --accent-200: oklch(from var(--accent-base) 0.93 0.14 h);
+      --accent-300: oklch(from var(--accent-base) 0.9 0.165 h);
+      --accent-400: var(--accent-base);
+      --accent-500: oklch(from var(--accent-base) 0.8 0.165 h);
+      --accent-600: oklch(from var(--accent-base) 0.72 0.15 h);
+      --accent-700: oklch(from var(--accent-base) 0.62 0.13 h);
+      --accent-800: oklch(from var(--accent-base) 0.52 0.11 h);
+      --accent-900: oklch(from var(--accent-base) 0.42 0.09 h);
+      --accent-950: oklch(from var(--accent-base) 0.33 0.07 h);
+
+      /* Gray base */
+      --gray-base: oklch(0.5984 0 0);
+
+      --gray-25: oklch(from var(--gray-base) calc(l * 1.625) c h);
+      --gray-50: oklch(from var(--gray-base) calc(l * 1.575) c h);
+      --gray-100: oklch(from var(--gray-base) calc(l * 1.475) c h);
+      --gray-200: oklch(from var(--gray-base) calc(l * 1.35) c h);
+      --gray-300: oklch(from var(--gray-base) calc(l * 1.175) c h);
+      --gray-400: var(--gray-base);
+      --gray-500: oklch(from var(--gray-base) calc(l * 0.85) c h);
+      --gray-600: oklch(from var(--gray-base) calc(l * 0.725) c h);
+      --gray-700: oklch(from var(--gray-base) calc(l * 0.6126) c h);
+      --gray-800: oklch(from var(--gray-base) calc(l * 0.5) c h);
+      --gray-900: oklch(from var(--gray-base) calc(l * 0.4) c h);
+      --gray-950: oklch(from var(--gray-base) calc(l * 0.3) c h);
+
+      /* Canvas base */
+      --canvas-base: oklch(0.54 0.014 258);
+
+      /* The dark end of this scale may look strange, but we almost never
+        use canvas 'middle' colors - while we frequently use slight variations
+        of dark canvas in darker colors in dark mode. */
+      --canvas-25: oklch(from var(--canvas-base) calc(l * 1.9) c h);
+      --canvas-50: oklch(from var(--canvas-base) calc(l * 1.75) c h);
+      --canvas-100: oklch(from var(--canvas-base) calc(l * 1.6) c h);
+      --canvas-200: oklch(from var(--canvas-base) calc(l * 1.4) c h);
+      --canvas-300: oklch(from var(--canvas-base) calc(l * 1.2) c h);
+      --canvas-400: var(--canvas-base);
+      --canvas-500: oklch(from var(--canvas-base) calc(l * 0.8) c h);
+      --canvas-600: oklch(from var(--canvas-base) calc(l * 0.475) c h);
+      --canvas-700: oklch(from var(--canvas-base) calc(l * 0.425) c h);
+      --canvas-800: oklch(from var(--canvas-base) calc(l * 0.395) c h);
+      --canvas-900: oklch(from var(--canvas-base) calc(l * 0.35) c h);
+      --canvas-950: oklch(from var(--canvas-base) calc(l * 0.275) c h);
+
+      /* Red base */
+      --red-base: oklch(54.27% 0.18 31.76);
+
+      --red-25: oklch(from var(--red-base) calc(l * 2) c h);
+      --red-50: oklch(from var(--red-base) calc(l * 1.75) c h);
+      --red-100: oklch(from var(--red-base) calc(l * 1.5) c h);
+      --red-200: oklch(from var(--red-base) calc(l * 1.25) c h);
+      --red-300: oklch(from var(--red-base) calc(l * 1.1) c h);
+      --red-400: var(--red-base);
+      --red-500: oklch(from var(--red-base) calc(l * 0.95) c h);
+      --red-600: oklch(from var(--red-base) calc(l * 0.9) c h);
+      --red-700: oklch(from var(--red-base) calc(l * 0.85) c h);
+      --red-800: oklch(from var(--red-base) calc(l * 0.8) c h);
+      --red-900: oklch(from var(--red-base) calc(l * 0.75) c h);
+      --red-950: oklch(from var(--red-base) calc(l * 0.7) c h);
+
+      /* Green base */
+      --green-base: oklch(65.26% 0.18 142.58);
+
+      --green-25: oklch(from var(--green-base) calc(l * 2) c h);
+      --green-50: oklch(from var(--green-base) calc(l * 1.75) c h);
+      --green-100: oklch(from var(--green-base) calc(l * 1.5) c h);
+      --green-200: oklch(from var(--green-base) calc(l * 1.25) c h);
+      --green-300: oklch(from var(--green-base) calc(l * 1.1) c h);
+      --green-400: var(--green-base);
+      --green-500: oklch(from var(--green-base) calc(l * 0.95) c h);
+      --green-600: oklch(from var(--green-base) calc(l * 0.9) c h);
+      --green-700: oklch(from var(--green-base) calc(l * 0.85) c h);
+      --green-800: oklch(from var(--green-base) calc(l * 0.8) c h);
+      --green-900: oklch(from var(--green-base) calc(l * 0.75) c h);
+      --green-950: oklch(from var(--green-base) calc(l * 0.7) c h);
+
+      /* Blue base */
+      --blue-base: oklch(53.66% 0.1942 265.89);
+
+      --blue-25: oklch(from var(--blue-base) calc(l * 2) c h);
+      --blue-50: oklch(from var(--blue-base) calc(l * 1.75) c h);
+      --blue-100: oklch(from var(--blue-base) calc(l * 1.5) c h);
+      --blue-200: oklch(from var(--blue-base) calc(l * 1.25) c h);
+      --blue-300: oklch(from var(--blue-base) calc(l * 1.1) c h);
+      --blue-400: var(--blue-base);
+      --blue-500: oklch(from var(--blue-base) calc(l * 0.95) c h);
+      --blue-600: oklch(from var(--blue-base) calc(l * 0.9) c h);
+      --blue-700: oklch(from var(--blue-base) calc(l * 0.85) c h);
+      --blue-800: oklch(from var(--blue-base) calc(l * 0.8) c h);
+      --blue-900: oklch(from var(--blue-base) calc(l * 0.75) c h);
+      --blue-950: oklch(from var(--blue-base) calc(l * 0.7) c h);
+
+      /* Yellow base */
+      --yellow-base: oklch(0.75 0.15 82.94);
+
+      --yellow-25: oklch(from var(--yellow-base) calc(l * 2) c h);
+      --yellow-50: oklch(from var(--yellow-base) calc(l * 1.75) c h);
+      --yellow-100: oklch(from var(--yellow-base) calc(l * 1.5) c h);
+      --yellow-200: oklch(from var(--yellow-base) calc(l * 1.25) c h);
+      --yellow-300: oklch(from var(--yellow-base) calc(l * 1.1) c h);
+      --yellow-400: var(--yellow-base);
+      --yellow-500: oklch(from var(--yellow-base) calc(l * 0.95) c h);
+      --yellow-600: oklch(from var(--yellow-base) calc(l * 0.9) c h);
+      --yellow-700: oklch(from var(--yellow-base) calc(l * 0.85) c h);
+      --yellow-800: oklch(from var(--yellow-base) calc(l * 0.8) c h);
+      --yellow-900: oklch(from var(--yellow-base) calc(l * 0.75) c h);
+      --yellow-950: oklch(from var(--yellow-base) calc(l * 0.7) c h);
+    }
+
+    :scope {
+      scroll-padding-top: 90px;
+      --yarl__slide_captions_container_padding: 6px 12px;
+      --yarl__slide_title_font_size: 1rem;
+      --yarl__slide_title_font_weight: 400;
+      --loader-color: #16151e;
+      /* The header's height; the home hero slides up under it by this much. */
+      --site-header-height: 60px;
+      /*
+       * What content blocks paint behind themselves: the page colour. A band that wants its own
+       * colour to show through sets this to transparent (see `.home-slot`).
+       */
+      --block-ground: white;
+      /*
+       * Square corners on the public site. The first five are @byline/ui's tokens; the --radius-*
+       * set is Tailwind's, read by the rounded-* utilities. To bring rounding back, delete these
+       * lines. --border-radius-full is left alone: circles are a shape, not a rounded corner.
+       */
+      --border-radius-sm: 0;
+      --border-radius-md: 0;
+      --border-radius-lg: 0;
+      --border-radius-xl: 0;
+      --border-radius-2xl: 0;
+      --radius-xs: 0;
+      --radius-sm: 0;
+      --radius-md: 0;
+      --radius-lg: 0;
+      --radius-xl: 0;
+      --radius-2xl: 0;
+      --radius-3xl: 0;
+      --radius-4xl: 0;
+      /* A small shadow, which cards use. */
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      /* Links in body text follow the primary colour (the UI kit uses the accent). */
+      --prose-links: var(--primary-700);
+      --prose-invert-links: var(--primary-200);
+      /* Quiet prose bullets; the kit uses the primary colour. */
+      --prose-bullets: #d1d5db;
+      --prose-invert-bullets: #4b5563;
+    }
+
+    :scope.dark {
+      --block-ground: var(--canvas-900);
+    }
+
+    /*
+     * The one call to action a page may have: blaze ground with slate ink text. Blaze is a
+     * fill, never a text colour on white, so this looks the same in both themes.
+     */
+    .site-button-blaze {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.6rem;
+      background-color: var(--accent-400);
+      color: var(--primary-700);
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 150ms ease;
+    }
+
+    .site-button-blaze:hover {
+      background-color: var(--accent-500);
+    }
+
+    /*
+     * Hover fills for outlined and text buttons in the light theme. The kit derives them by
+     * doubling the lightness of --primary-500, which suits a mid-tone brand colour; slate is
+     * dark, so that gives a mid grey with dark text on it. A pale slate keeps the label clear.
+     * The dark theme keeps the kit's values.
+     */
+    :scope:not(.dark) {
+      --fill-primary-outlined-hover: var(--primary-100);
+      --fill-primary-text-hover: var(--primary-100);
+    }
+
+    /* A second action on a slate band: white outline, white text. */
+    .site-button-outline-light {
+      border: 1px solid white;
+      background-color: transparent;
+      color: white;
+      font-weight: 600;
+    }
+
+    .site-button-outline-light:hover {
+      background-color: rgb(255 255 255 / 0.12);
+    }
+
+    .site-button-blaze:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px white;
+    }
+
+    /*
+     * Typography adjustments to the kit's defaults, for the public site only. The admin keeps
+     * the kit's values.
+     */
+    .prose :where(h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      font-weight: 600;
+    }
+
+    /*
+     * Display type: condensed, heavy Roboto in sentence case. Every h1 to h3 in prose gets it,
+     * and `.site-display` gives it to headings outside prose (the hero, tiles, the footer mark).
+     */
+    .prose :where(h1, h2, h3):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+    .site-display {
+      font-family: var(--font-display);
+      font-stretch: 78%;
+      font-weight: 750;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    /*
+     * Thai sets vowel and tone marks above and below the line, so it needs more leading, and
+     * letter-spacing would pull the marks away from their consonants.
+     */
+    :scope[lang="th"]
+      .prose
+      :where(h1, h2, h3):not(:where([class~="not-prose"], [class~="not-prose"] *)),
+    :scope[lang="th"] .site-display {
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      font-weight: 500;
+    }
+
+    .prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      font-weight: 600;
+    }
+
+    .prose :where(li):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    /*
+     * The legacy stylesheet was unlayered, so these beat the UI kit. Rules that beat a utility
+     * cannot move here, as utilities sit above this layer; those are in the markup instead.
+     */
+    .editor-text p:first-of-type {
+      margin-top: 0;
+    }
+
+    /* The old kit's `.border` utility also set the colour; Tailwind's does not. */
+    .border {
+      border-color: var(--border-color);
+    }
+
+    .mobile-menu-item {
+      margin-top: 0;
+    }
+
+    .faq-item {
+      margin-top: 1px;
+    }
+
+    .prose :where(a.byline-card):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+      color: var(--prose-links);
+    }
+
+    /* Cards sit in prose containers that are not inverted in dark mode. */
+    .prose
+      :where(a.byline-card):not(:where([class~="not-prose"], [class~="not-prose"] *)):is(.dark *) {
+      color: var(--prose-invert-links);
+    }
+
+    .byline-alert-title {
+      font-weight: 700;
+    }
+
+    .section-layout section:last-of-type > div {
+      padding-bottom: 48px;
+    }
+
+    /*
+     * Not in app.css: the admin puts each field's name on it as a class, so these names must
+     * stay out of the CMS (contract section 3).
+     */
+    .title {
+      color: var(--primary-700);
+    }
+
+    .title:is(.dark *) {
+      color: var(--secondary-50);
+    }
+
+    .published {
+      color: var(--primary-400);
+      font-weight: bold;
+      font-size: 0.9rem;
+      line-height: 1.25rem;
+    }
+
+    .published:is(.dark *) {
+      color: var(--accent-400);
+    }
+
+    .muted {
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
+  }
+}

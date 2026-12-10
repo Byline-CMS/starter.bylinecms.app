@@ -1,0 +1,31 @@
+@layer components {
+  /**
+   * PhotoThumbnail / PhotoLabel — preview and label cells for the Photos
+   * list view and relation picker.
+   */
+
+  .placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--gray-800);
+    color: var(--gray-600);
+    font-size: 0.6rem;
+  }
+
+  .thumbnail {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: var(--border-radius-sm);
+    border: var(--border-width-thin) var(--border-style-solid) var(--gray-700);
+  }
+
+  .untitled {
+    color: var(--color-gray-500);
+    font-style: italic;
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "**",
+      "!**/tailwind.css",
+      "!**/byline/generated/collection-types.ts",
+      "!**/src/routeTree.gen.ts",
+      // Byline's minified analytics agent, copied verbatim; a test pins it to the package build.
+      "!**/public/b.js"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "useEditorconfig": true,
+    "formatWithErrors": false,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 100,
+    "attributePosition": "auto",
+    "bracketSpacing": true,
+    "includes": ["**", "!**/dist", "!**/build", "!**/node_modules", "!**/.cache"]
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ":NODE:",
+              ":URL:",
+              ":BLANK_LINE:",
+              ["react"],
+              ["@tanstack/**"],
+              ":BLANK_LINE:",
+              ":PACKAGE:",
+              ":BLANK_LINE:",
+              {
+                "type": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedVariables": "warn",
+        "useUniqueElementIds": "off"
+      },
+      "style": {
+        "noNonNullAssertion": "info",
+        "useSelfClosingElements": "off",
+        // The migration removed Next, Payload and the old UI kit (playbook §3.9).
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "next": "Next.js was removed; use TanStack Start.",
+              "payload": "Payload CMS was removed; use Byline.",
+              "@infonomic/uikit": "Use @byline/ui.",
+              "@infonomic/uikit/react": "Use @byline/ui/react."
+            },
+            "patterns": [
+              {
+                "group": ["next/*", "@payloadcms/*"],
+                "message": "Next.js and Payload were removed."
+              }
+            ]
+          }
+        }
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noConfusingVoidType": "off",
+        "noArrayIndexKey": "warn"
+      },
+      "performance": {
+        "noDelete": "off",
+        "noImgElement": "off"
+      },
+      "a11y": {
+        "useSemanticElements": "off"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "trailingCommas": "es5",
+      "semicolons": "asNeeded",
+      "arrowParentheses": "always",
+      "bracketSameLine": false,
+      "quoteStyle": "single",
+      "attributePosition": "auto",
+      "bracketSpacing": true
+    }
+  },
+  "json": {
+    "formatter": {
+      "trailingCommas": "none"
+    }
+  },
+  "css": {
+    "parser": {
+      "cssModules": true
+    }
+  },
+  // Biome 2.6 formats Markdown and YAML by default. Its Markdown output pads
+  // tables (noisy diffs in specs) and inserts a blank line after front-matter
+  // openers, so both stay off until adopted deliberately (as in www.forru.org).
+  "markdown": {
+    "formatter": { "enabled": false },
+    "linter": { "enabled": false }
+  },
+  "yaml": {
+    "formatter": { "enabled": false },
+    "linter": { "enabled": false }
+  }
+}

@@ -1,0 +1,15 @@
+/**
+ * More room inside Byline's layout groups, such as the Display options fieldset, than its defaults
+ * of 12px padding and 8px between fields. In `overrides` to beat `byline-components.cms`. A plain
+ * sheet rather than a CSS module: these are Byline's own class names, so no class would be used
+ * from the module's exports, and the production build would drop the import.
+ */
+@layer overrides {
+  :root[data-theme-context="backend"] .byline-admin-group {
+    padding: var(--spacing-16);
+  }
+
+  :root[data-theme-context="backend"] .byline-admin-group .byline-field-group-body {
+    gap: var(--spacing-12);
+  }
+}

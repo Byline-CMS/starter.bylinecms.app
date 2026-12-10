@@ -1,0 +1,17 @@
+@layer components {
+  .gallery-lightbox-grid {
+    display: grid;
+    grid-gap: 10px;
+  }
+
+  .gallery-lightbox-grid.small {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-gap: 10px;
+  }
+
+  .gallery-lightbox-grid.large {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-gap: 16px;
+  }
+}

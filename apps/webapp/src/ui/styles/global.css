@@ -1,0 +1,42 @@
+/**
+ * Cascade layer order is declared in ./layer-order.ts and rendered first in
+ * <head> by the root route; a statement here would load too late to take effect.
+ */
+
+/**
+ * Core uikit styles including var system for breakpoints,
+ * colors, scales, utils  etc., which can be optionally
+ * integrated with Tailwind (colors, breakpoints etc.) via
+ * Tailwind theme configuration.
+ */
+@import "@byline/ui/reset.css";
+@import "@byline/ui/styles.css";
+
+/**
+ * Optional uikit typography including prose and fonts
+ */
+@import "@byline/ui/typography.css";
+
+/**
+ * Brand tokens. The file declares its own `overrides`
+ * layer, scoped away from the Byline admin (CSS layer contract §3).
+ */
+@import "./overrides.css";
+
+/**
+ * Font stacks for languages whose script the brand fonts lack. Declares its own `overrides`
+ * layer, like the file above.
+ */
+@import "./base/locale-fonts.css";
+
+/**
+ * Tailwind - should come after the above.
+ */
+@import "./tailwind.css";
+
+/**
+ * Site styles: the site's own component, block, layout and base rules, in the
+ * host `components` layer (CSS layer contract §3). Layered here, at the import,
+ * so every file app.css pulls in shares the layer.
+ */
+@import "./app.css" layer(components);

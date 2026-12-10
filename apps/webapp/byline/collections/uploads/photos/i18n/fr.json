@@ -1,0 +1,16 @@
+{
+  "header.uploadAriaLabel": "Téléverser une photo",
+  "toolbar.searchPlaceholder": "Rechercher des photos…",
+  "toolbar.orderByLabel": "Trier par",
+  "toolbar.pagerTopAriaLabel": "Pagination supérieure",
+  "toolbar.pagerBottomAriaLabel": "Pagination inférieure",
+  "order.recentlyUpdated": "Récemment mis à jour",
+  "order.oldestUpdated": "Anciennement mis à jour",
+  "order.titleAsc": "Titre A–Z",
+  "order.titleDesc": "Titre Z–A",
+  "order.newestCreated": "Plus récents",
+  "order.oldestCreated": "Plus anciens",
+  "empty": "Aucune photo trouvée.",
+  "card.noImage": "Aucune image",
+  "card.untitled": "Sans titre"
+}

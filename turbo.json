@@ -1,0 +1,44 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "cache": false,
+      "dependsOn": ["^build"],
+      "outputs": [".output/**", "dist/**", "build/**"]
+    },
+    "typecheck": {
+      "outputs": []
+    },
+    "dev": {
+      "cache": false
+    },
+    "clean": {
+      "cache": false
+    },
+    "lint": {
+      "outputs": [],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.jsonc"]
+    },
+    "test": {
+      "outputs": []
+    },
+    "start": {
+      "cache": false,
+      "dependsOn": ["^start"]
+    }
+  },
+  "globalEnv": [
+    "NODE_ENV",
+    "PORT",
+    "IP",
+    "VITE_*",
+    "PUBLIC_SERVER_URL",
+    "BYLINE_*",
+    "PRIVATE_NETWORK_*",
+    "CACHING_*",
+    "LOG_*",
+    "FLASH_COOKIE_*",
+    "CLOUDFLARE_ANALYTICS_*"
+  ]
+}

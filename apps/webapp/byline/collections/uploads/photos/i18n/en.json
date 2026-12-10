@@ -1,0 +1,16 @@
+{
+  "header.uploadAriaLabel": "Upload New Photo",
+  "toolbar.searchPlaceholder": "Search photos…",
+  "toolbar.orderByLabel": "Order by",
+  "toolbar.pagerTopAriaLabel": "Top Pager",
+  "toolbar.pagerBottomAriaLabel": "Bottom Pager",
+  "order.recentlyUpdated": "Recently Updated",
+  "order.oldestUpdated": "Oldest Updated",
+  "order.titleAsc": "Title A–Z",
+  "order.titleDesc": "Title Z–A",
+  "order.newestCreated": "Newest Created",
+  "order.oldestCreated": "Oldest Created",
+  "empty": "No photos found.",
+  "card.noImage": "No image",
+  "card.untitled": "Untitled"
+}

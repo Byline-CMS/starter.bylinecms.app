@@ -1,0 +1,16 @@
+{
+  "header.uploadAriaLabel": "Carica nuova foto",
+  "toolbar.searchPlaceholder": "Cerca foto…",
+  "toolbar.orderByLabel": "Ordina per",
+  "toolbar.pagerTopAriaLabel": "Paginazione superiore",
+  "toolbar.pagerBottomAriaLabel": "Paginazione inferiore",
+  "order.recentlyUpdated": "Aggiornati di recente",
+  "order.oldestUpdated": "Aggiornati meno di recente",
+  "order.titleAsc": "Titolo A–Z",
+  "order.titleDesc": "Titolo Z–A",
+  "order.newestCreated": "Creati più di recente",
+  "order.oldestCreated": "Creati meno di recente",
+  "empty": "Nessuna foto trovata.",
+  "card.noImage": "Nessuna immagine",
+  "card.untitled": "Senza titolo"
+}

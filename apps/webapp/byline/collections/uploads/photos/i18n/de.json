@@ -1,0 +1,16 @@
+{
+  "header.uploadAriaLabel": "Neues Foto hochladen",
+  "toolbar.searchPlaceholder": "Fotos suchen…",
+  "toolbar.orderByLabel": "Sortieren nach",
+  "toolbar.pagerTopAriaLabel": "Obere Seitennavigation",
+  "toolbar.pagerBottomAriaLabel": "Untere Seitennavigation",
+  "order.recentlyUpdated": "Zuletzt aktualisiert",
+  "order.oldestUpdated": "Am längsten nicht aktualisiert",
+  "order.titleAsc": "Titel A–Z",
+  "order.titleDesc": "Titel Z–A",
+  "order.newestCreated": "Neueste zuerst",
+  "order.oldestCreated": "Älteste zuerst",
+  "empty": "Keine Fotos gefunden.",
+  "card.noImage": "Kein Bild",
+  "card.untitled": "Ohne Titel"
+}

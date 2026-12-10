@@ -1,0 +1,29 @@
+/**
+ * Font stacks for Thai pages.
+ *
+ * `<html lang>` is set per request from the URL's locale (`src/routes/__root.tsx`). Inter
+ * (`--font-sans`) and Roboto (`--font-display`) have no Thai glyphs, so on a Thai page that text
+ * would fall back to whatever the visitor's system provides. These rules put the bundled
+ * "Noto Sans Thai" (see ./fonts.css) straight after each, so Thai renders the same for everyone.
+ * Its width axis lets Thai headings condense to match the Latin display type.
+ *
+ * Two things are re-pointed, because the body font is set two ways: the `--font-*` custom
+ * properties, read by the font utilities and the UI kit's prose; and the root `font-family`,
+ * which the kit's reset sets to a literal Inter stack on `<html>`.
+ *
+ * To add a language whose script Inter lacks, add a font face and a rule for its `lang` here.
+ */
+@layer overrides {
+  @scope (:root:not([data-theme-context="backend"])) {
+    :scope[lang="th"],
+    :scope[lang="th-TH"] {
+      --font-sans:
+        "Inter", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      --font-display:
+        "Roboto", "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      font-family: var(--font-sans);
+    }
+  }
+}

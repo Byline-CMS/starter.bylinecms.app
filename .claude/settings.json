@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(git show*)",
+      "Bash(pnpm typecheck*)",
+      "Bash(pnpm exec biome check .)",
+      "Bash(pnpm exec biome check --diagnostic-level=error .)",
+      "Bash(pnpm --filter @starter/webapp exec vitest run*)",
+      "Bash(pnpm --filter @starter/webapp test*)",
+      "Bash(pnpm --filter @starter/webapp byline:generate*)"
+    ],
+    "deny": ["Bash(git push --force*)", "Bash(git push -f*)", "Bash(git reset --hard*)"]
+  }
+}

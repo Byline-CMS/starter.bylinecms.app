@@ -1,0 +1,1 @@
+export { PartNamespace } from './schema'

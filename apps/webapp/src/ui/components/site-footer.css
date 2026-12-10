@@ -1,0 +1,106 @@
+/* The footer: the name and description, a three-column menu, then social links when there are any. */
+@layer components {
+  .site-footer {
+    z-index: 10;
+    width: 100%;
+    padding: 3.5rem 1.125rem 2rem;
+    background-color: var(--primary-700);
+    color: white;
+  }
+
+  .site-footer-inner {
+    display: grid;
+    gap: 2.5rem 2rem;
+  }
+
+  .site-footer-name {
+    display: inline-block;
+    color: white;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    text-decoration: none;
+  }
+
+  .site-footer-description {
+    max-width: 22rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.95em;
+    color: rgb(255 255 255 / 85%);
+  }
+
+  /* Two columns on a phone, three from a small tablet up. */
+  .site-footer-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  .site-footer-heading {
+    margin: 0 0 0.65rem;
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .site-footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer-links li {
+    margin: 0.25rem 0;
+    padding: 0;
+  }
+
+  .site-footer-links a {
+    color: rgb(255 255 255 / 85%);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .site-footer-links a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+
+  .site-footer a:focus-visible {
+    outline: 2px solid var(--accent-400);
+    outline-offset: 3px;
+  }
+
+  .site-footer-credits {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 20%);
+    font-size: 0.9em;
+    color: rgb(255 255 255 / 85%);
+  }
+
+  .site-footer-credits p {
+    margin: 0.25rem 0 0;
+  }
+
+  .site-footer-credits a {
+    color: white;
+    text-decoration: underline;
+  }
+
+  @media (min-width: 40rem) {
+    .site-footer-menu {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /*
+   * Wide: the name on the left, the menu in the middle and right. The menu's three equal
+   * columns leave the last one clear of the edge; social links take a narrow column of their
+   * own when the site has any.
+   */
+  @media (min-width: 64rem) {
+    .site-footer-inner {
+      grid-template-columns: minmax(15rem, 1fr) minmax(28rem, 1.25fr) auto;
+      column-gap: 3rem;
+    }
+  }
+}

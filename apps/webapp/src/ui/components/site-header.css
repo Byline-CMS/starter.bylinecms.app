@@ -1,0 +1,62 @@
+@layer components {
+  /*
+   * The site header's colours, in two states. Solid: a white bar (canvas in the dark theme)
+   * with dark controls. Overlay (`data-overlay="true"`, the top of the home page): a transparent
+   * bar with white controls over the hero photograph. The controls take `currentColor`, so the
+   * state is set once here.
+   */
+  .site-header {
+    color: var(--gray-900);
+  }
+
+  .site-header:is(.dark *) {
+    color: white;
+  }
+
+  .site-header-bar {
+    background-color: white;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.08);
+    transition:
+      background-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .site-header-bar:is(.dark *) {
+    background-color: var(--canvas-800);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  .site-header[data-overlay="true"] {
+    color: white;
+  }
+
+  .site-header[data-overlay="true"] .site-header-bar {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  /* On the home page the hero starts under the bar; see `.home-hero` in the home module. */
+  .site-header[data-home="true"] {
+    margin-bottom: calc(-1 * var(--site-header-height));
+  }
+
+  .site-header-action {
+    color: inherit;
+    display: flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+  }
+
+  .site-header-action:hover {
+    background-color: color-mix(in oklch, currentColor 12%, transparent);
+  }
+
+  .site-header
+    :is(.site-header-action, .component--language-menu, .component--theme-switch):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
