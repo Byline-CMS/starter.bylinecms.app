@@ -151,6 +151,13 @@ Create an empty database and point `BYLINE_DB_POSTGRES_CONNECTION_STRING` in
 
 ### Install Byline's tables and the first administrator
 
+Before you run these, check that `apps/webapp/.env.local` exists and has the
+four settings from [step 3](#3-configure-the-environment) filled in.
+`BYLINE_JWT_SECRET`, `BYLINE_SUPERADMIN_EMAIL` and `BYLINE_SUPERADMIN_PASSWORD`
+are empty in the example file, and `db:seed-admin` stops with
+`Byline database and signing secret must be configured` when the secret is
+missing or shorter than 32 characters.
+
 From `apps/webapp`:
 
 ```sh
