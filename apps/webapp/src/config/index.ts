@@ -21,14 +21,6 @@ const serverSchema = z.object({
   cachingTtl: z.coerce.number().int().positive().default(60000),
   cachingRefreshThreshold: z.coerce.number().int().nonnegative().default(20000),
   cspEnabled: booleanSchema(),
-  cookies: z.object({
-    flash: z.object({
-      name: z.string(),
-      sameSite: z.enum(['strict', 'lax', 'none']),
-      httpOnly: booleanSchema(),
-      secure: booleanSchema(),
-    }),
-  }),
   log: z.object({
     level: z.string().optional(),
     pretty: booleanSchema(),
@@ -51,14 +43,6 @@ const initServerConfig = (): ServerConfig =>
     cachingClusterEnabled: process.env.CACHING_CLUSTER_ENABLED,
     cachingTtl: process.env.CACHING_TTL,
     cachingRefreshThreshold: process.env.CACHING_REFRESH_THRESHOLD,
-    cookies: {
-      flash: {
-        name: process.env.FLASH_COOKIE_NAME ?? 'site_flash',
-        sameSite: process.env.FLASH_COOKIE_SAME_SITE ?? 'lax',
-        httpOnly: process.env.FLASH_COOKIE_HTTP_ONLY ?? 'true',
-        secure: process.env.FLASH_COOKIE_SECURE ?? 'false',
-      },
-    },
     log: {
       level: process.env.LOG_LEVEL ?? 'info',
       pretty: process.env.LOG_PRETTY,
@@ -70,10 +54,6 @@ let cachedServerConfig: ServerConfig
 export const getServerConfig = (): ServerConfig => {
   if (cachedServerConfig == null) {
     cachedServerConfig = initServerConfig()
-    const names = Object.values(cachedServerConfig.cookies).map(({ name }) => name)
-    if (names.some((name) => ['byline_access_token', 'byline_refresh_token'].includes(name))) {
-      throw new Error('Application cookie names must be separate from Byline sessions')
-    }
   }
   return cachedServerConfig
 }

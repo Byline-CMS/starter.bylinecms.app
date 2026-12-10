@@ -1,5 +1,5 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from '@tanstack/react-start'
-import { deleteCookie, getCookie, setResponseHeader } from '@tanstack/react-start/server'
+import { setResponseHeader } from '@tanstack/react-start/server'
 
 import { sessionRequestMiddleware } from '@byline/host-tanstack-start/integrations/session-request-middleware'
 import { passwordSignInMiddleware } from '@byline/host-tanstack-start/integrations/sign-in-middleware'
@@ -17,9 +17,7 @@ import { annotateRequest, getRequestScope } from '@/lib/request-scope'
  *  2. Request kind — records, server-side, whether this is an SSR page, a
  *     `/routes/*` handler or a server function (a client header can never claim
  *     a kind), and annotates the access-log record (see `@/lib/entry`).
- *  3. Flash — reads the one-shot flash cookie into the request scope for the
- *     render to show, and clears it.
- *  4. CSP — per-request nonce and header, when CSP is enabled.
+ *  3. CSP — per-request nonce and header, when CSP is enabled.
  *
  * No session refresh happens here: request handling only ever verifies
  * credentials (spec: Authentication And Sessions).
@@ -45,19 +43,6 @@ const requestKindMiddleware = createMiddleware().server(
   }
 )
 
-const flashMiddleware = createMiddleware().server(({ next, handlerType }) => {
-  if (handlerType === 'router') {
-    const { name } = getServerConfig().cookies.flash
-    const flash = getCookie(name)
-    if (flash != null) {
-      const scope = getRequestScope()
-      if (scope != null) scope.flash = flash
-      deleteCookie(name, { path: '/' })
-    }
-  }
-  return next()
-})
-
 const cspMiddleware = createMiddleware().server(({ next, pathname, handlerType }) => {
   if (handlerType === 'router' && getServerConfig().cspEnabled) {
     const nonce = generateNonce()
@@ -78,7 +63,6 @@ export const startInstance = createStart(() => ({
     sessionRequestMiddleware,
     passwordSignInMiddleware,
     requestKindMiddleware,
-    flashMiddleware,
     cspMiddleware,
   ],
 }))

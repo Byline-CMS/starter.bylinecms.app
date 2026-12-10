@@ -14,7 +14,6 @@ import { PublicConfigProvider } from '@/config/provider'
 import { i18nConfig, isRoutableLocale } from '@/i18n/i18n-config'
 import { getRootConfigFn } from '@/lib/public-config'
 import { ConsoleCredit } from '@/ui/components/console-credit'
-import { FlashToast } from '@/ui/components/flash-toast'
 import { RootNotFound } from '@/ui/components/route-not-found'
 import { LAYER_ORDER } from '@/ui/styles/layer-order'
 import { EarlyThemeDetector } from '@/ui/theme/early-theme-detector'
@@ -46,7 +45,7 @@ export const Route = createRootRoute({
 })
 
 function RootDocument() {
-  const { publicConfig, flash } = Route.useLoaderData()
+  const { publicConfig } = Route.useLoaderData()
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const firstSegment = pathname.split('/')[1] ?? ''
   const matches = useMatches()
@@ -85,7 +84,6 @@ function RootDocument() {
           <ThemeProvider>
             <ToastProvider timeout={5000}>
               <Outlet />
-              <FlashToast message={flash ?? null} />
               <ToastViewport position="bottom-right" />
             </ToastProvider>
           </ThemeProvider>

@@ -10,14 +10,13 @@ import { v7 as uuidv7 } from 'uuid'
  *   shared by the access log line and every core log line for the request.
  * - `log` — the access-log record; request middleware and server-function
  *   factories annotate it, the entry wrapper emits it once.
- * - `nonce` / `flash` — set by request middleware for the render to read.
+ * - `nonce` — set by request middleware for the render to read.
  */
 export interface RequestScope {
   requestId: string
   startedAt: number
   log: AccessLogAnnotations
   nonce?: string
-  flash?: string
   /** Results memoized for the life of the request (see `oncePerRequest`). */
   memo: Map<string, Promise<unknown>>
 }
