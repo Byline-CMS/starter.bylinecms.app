@@ -10,7 +10,7 @@ import type { Locale } from '@/i18n/i18n-config'
 export function MainMenuActions({ initialLocale }: { initialLocale: Locale }) {
   const { t } = useTranslations('common')
   return (
-    <div className="actions flex items-center gap-2">
+    <div className="main-menu-actions flex items-center gap-2">
       <LangLink
         to="/search"
         lng={initialLocale}

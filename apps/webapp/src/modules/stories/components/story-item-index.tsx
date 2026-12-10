@@ -60,7 +60,7 @@ export function StoryItemIndex({ lng, doc, searchParams }: StoryItemIndexProps):
         <div className="flex-1 leading-[1.4rem] font-normal pb-4">
           {truncate(doc.summary ?? '', summaryTruncateLength, true, true)}
         </div>
-        <div className="actions">
+        <div className="story-item-actions">
           <Button variant="outlined" size="sm">
             {t('Read More')}
           </Button>

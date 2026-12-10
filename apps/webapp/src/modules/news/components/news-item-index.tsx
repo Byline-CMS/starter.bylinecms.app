@@ -57,7 +57,7 @@ export function NewsItemIndex({
         <h3 className="m-0 mb-2">{doc.title}</h3>
         <div className="published mb-1">{formatDate(doc.publishedOn ?? '')}</div>
         <div className="flex-1 leading-[1.4rem] text-[1rem] font-normal pb-4">{doc.summary}</div>
-        <div className="actions flex-1 flex items-end">
+        <div className="news-item-actions flex-1 flex items-end">
           <Button variant="outlined" size="sm">
             {t('Read More')}
           </Button>

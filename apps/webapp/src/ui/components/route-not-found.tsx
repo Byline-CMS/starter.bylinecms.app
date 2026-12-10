@@ -34,7 +34,7 @@ function NotFoundPage() {
           <p className="text-center">
             The page or resource you&apos;re looking for could not be found.
           </p>
-          <div className="actions flex gap-3 py-2 not-prose">
+          <div className="not-found-actions flex gap-3 py-2 not-prose">
             <Button render={<LangLink to="/" />}>Home</Button>
             <BackButton />
           </div>
