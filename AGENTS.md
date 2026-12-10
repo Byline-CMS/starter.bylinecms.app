@@ -131,7 +131,7 @@ them by hand.
 
 **Environment.** `apps/webapp/.env` is committed and holds public `VITE_*`
 values only; a test enforces this. Secrets and local settings go in the ignored
-`.env.local` (start from `.env.example`). Never print or commit secrets.
+`.env.local` (start from `.env.local.example`). Never print or commit secrets.
 
 **Caching.** Content reads are cached in the server process. Saving, publishing
 or deleting in the admin clears the cache through the hooks in

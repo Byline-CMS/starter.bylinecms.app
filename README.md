@@ -111,10 +111,10 @@ Settings live in `apps/webapp`:
 Create `.env.local` from the example:
 
 ```sh
-cp apps/webapp/.env.example apps/webapp/.env.local
+cp apps/webapp/.env.local.example apps/webapp/.env.local
 ```
 
-Then fill in at least:
+Then fill in at least these four, which are grouped at the top of the file:
 
 | Setting | Value |
 |---|---|

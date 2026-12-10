@@ -13,4 +13,4 @@ from `apps/webapp`:
     node --import tsx byline/scripts/db-init.ts
     node --import tsx byline/seeds/admin.ts
 
-The connection string in `apps/webapp/.env.example` matches this container.
+The connection string in `apps/webapp/.env.local.example` matches this container.
