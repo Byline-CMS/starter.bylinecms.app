@@ -34,7 +34,12 @@ It includes:
 
 ## 1. Create your project from the template
 
-On GitHub, open
+Choose one of three ways. The first two create a repository on your GitHub
+account; the third makes a local copy only.
+
+### On GitHub
+
+Open
 [Byline-CMS/starter.bylinecms.app](https://github.com/Byline-CMS/starter.bylinecms.app),
 choose **Use this template**, then **Create a new repository**, and clone the
 new repository:
@@ -44,11 +49,42 @@ git clone https://github.com/<your-account>/<your-site>.git
 cd <your-site>
 ```
 
-Or do both in one step with the GitHub CLI:
+### With the GitHub CLI
+
+This creates the repository and clones it in one step. `<your-site>` must be a
+name not already used on your account:
 
 ```sh
 gh repo create <your-site> --template Byline-CMS/starter.bylinecms.app --private --clone
 cd <your-site>
+```
+
+### Clone locally only
+
+To start without creating a repository on GitHub, clone the starter and remove
+its remote:
+
+```sh
+git clone https://github.com/Byline-CMS/starter.bylinecms.app.git <your-site>
+cd <your-site>
+git remote remove origin
+```
+
+This keeps the starter's commit history, so you can merge its later changes
+with `git pull https://github.com/Byline-CMS/starter.bylinecms.app.git main`.
+To start from a single commit of your own instead, as a template does:
+
+```sh
+rm -rf .git
+git init -b main
+git add -A
+git commit -m "chore: init"
+```
+
+When you want the project on GitHub, run this from its folder:
+
+```sh
+gh repo create <your-site> --private --source=. --push
 ```
 
 ## 2. Install dependencies
