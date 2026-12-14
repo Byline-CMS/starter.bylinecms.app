@@ -4,7 +4,7 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "clean": "turbo run clean && node scripts/clean.js node_modules",
     "build": "turbo run build",
@@ -15,7 +15,7 @@
     "test": "turbo run test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "turbo": "^2.11.14",
     "typescript": "7.0.2"
   },
