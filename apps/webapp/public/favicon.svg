@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Byline feather</title>
   <!-- The Byline feather, the starter's default mark. Replace it with your own square mark,
        then run `pnpm brand:assets` to regenerate the favicons and social images. -->
   <defs>
