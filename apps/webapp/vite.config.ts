@@ -9,8 +9,8 @@ import { nitro } from 'nitro/vite'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 // import { redact } from '@tanstack/redact/vite'
 
-import { layerOrder } from './vite/layer-order'
-import { staticImage } from './vite/static-image'
+import { layerOrder } from './vite/layer-order.ts'
+import { staticImage } from './vite/static-image.ts'
 
 const browserAsyncHooksShim = fileURLToPath(
   new URL('./byline/async-hooks.browser.ts', import.meta.url)

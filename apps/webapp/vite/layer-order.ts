@@ -1,6 +1,6 @@
 import type { Plugin } from 'postcss'
 
-import { LAYER_ORDER } from '../src/ui/styles/layer-order'
+import { LAYER_ORDER } from '../src/ui/styles/layer-order.ts'
 
 const PARAMS = LAYER_ORDER.replace(/^@layer\s+/, '').replace(/;$/, '')
 
