@@ -9,10 +9,8 @@ Run from the repository root. The configuration is `biome.jsonc`, extended by
 `apps/webapp/biome.jsonc`.
 
 - To check without editing, run
-  `pnpm exec biome check --diagnostic-level=error .`. Two errors about SVG
-  titles, in `apps/webapp/public/favicon.svg` and
-  `apps/webapp/src/images/brand/mark.svg`, are known; anything else is new.
-  Drop `--diagnostic-level=error` to see warnings as well.
+  `pnpm exec biome check --diagnostic-level=error .`. It should report no
+  errors. Drop `--diagnostic-level=error` to see warnings as well.
 - Only when the user asks to fix, format or auto-fix, run
   `pnpm exec biome check --write <paths>`. It applies safe fixes only.
 - **Do not use `pnpm lint` to check.** It is

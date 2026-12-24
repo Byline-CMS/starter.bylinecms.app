@@ -73,9 +73,8 @@ same scripts through Turborepo.
 
 - **`pnpm lint` edits files.** It runs `biome check --write` with warnings
   hidden. To check without changing anything, run
-  `pnpm exec biome check --diagnostic-level=error .` from the root. Two errors
-  about SVG titles (`public/favicon.svg` and `src/images/brand/mark.svg`) are
-  known and expected. To fix, run `pnpm exec biome check --write <paths>` and
+  `pnpm exec biome check --diagnostic-level=error .` from the root. It should
+  report no errors. To fix, run `pnpm exec biome check --write <paths>` and
   read the diff.
 - `pnpm typecheck` runs `tsc --noEmit`. After changing a collection, block or
   singleton, run `pnpm byline:generate` first: stale generated types cause
