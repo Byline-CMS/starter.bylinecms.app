@@ -30,5 +30,8 @@ trees.
   `pnpm test:css` afterwards.
 - After changing a collection, block or singleton, run `pnpm byline:generate`
   and restart the dev server.
+- After updating dependencies, follow "Upgrade Byline or other dependencies"
+  in `AGENTS.md`: a Byline release can change `public/b.js` and add migration
+  steps.
 - Keep `AGENTS.md`, these workflows and the skills in step with the code as it
   changes, including each Byline upgrade.

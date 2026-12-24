@@ -20,7 +20,7 @@ not guess.
 
 - TanStack Start on Vite 8 and Nitro, with React 19. Pages are rendered on the
   server.
-- Byline CMS 7.1 on PostgreSQL. The `@byline/*` packages release together:
+- Byline CMS 7.2 on PostgreSQL. The `@byline/*` packages release together:
   update them together.
 - Tailwind CSS 4 and the `@byline/ui` component kit.
 - TypeScript 7, Biome 2.6 for linting and formatting, Vitest 5 for tests.
@@ -319,6 +319,24 @@ translated into. Remove a language there to drop it. A language Byline does not
 bundle also needs translations for Byline's own namespaces and a JSON file in
 `byline/collections/uploads/media/i18n` and `…/photos/i18n`, or the
 configuration throws at boot. Collection and field labels are not translated.
+
+### Upgrade Byline or other dependencies
+
+1. Update every `@byline/*` package to the same version, and read that version's
+   release notes (`gh release view --repo Byline-CMS/bylinecms.dev`). Its
+   "Migrations" section lists changes that can stop the app at startup.
+2. Refresh the analytics script when the release changed it:
+   `cp node_modules/@byline/analytics-agent/dist/b.js public/b.js`. The test
+   `src/analytics-agent-asset.test.node.ts` fails until the copy matches.
+3. `keyv` is held at version 5 by `update.ignoreDeps` in `pnpm-workspace.yaml`.
+   Leave it until `src/lib/cache/keyv-compat.test.node.ts` says otherwise.
+4. Run `pnpm install` from the root and fix any warning it prints, such as a
+   deprecated setting in `pnpm-workspace.yaml`.
+5. Update the versions under "Stack" in this file, and `$schema` in
+   `biome.jsonc` when Biome changed.
+6. Run `pnpm byline:generate:check`, the boot check under "Verification",
+   `pnpm typecheck`, `pnpm test`, the Biome check, and `pnpm build` followed by
+   `pnpm test:css-build`.
 
 ## Commits and branches
 
