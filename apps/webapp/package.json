@@ -76,7 +76,7 @@
     "undici": "^8.14.1",
     "use-sync-external-store": "^1.7.0",
     "uuid": "^14.0.3",
-    "yet-another-react-lightbox": "^3.33.2",
+    "yet-another-react-lightbox": "^3.33.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
